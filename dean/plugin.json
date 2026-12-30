@@ -2,33 +2,40 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dean",
   "version": "1.0.0",
-  "description": "Dean prepares and files your individual U.S. income tax return from inside your AI assistant.",
+  "description": "Dean is an AI tax agent that prepares your individual federal and state income tax returns.",
   "author": {
     "name": "Headless Labs",
     "url": "https://withdean.ai"
   },
   "homepage": "https://withdean.ai",
   "repository": "https://github.com/wilson-point/dean-plugin",
-  "keywords": ["taxes", "tax return", "tax filing", "irs", "refund"],
+  "keywords": [
+    "taxes",
+    "tax return",
+    "tax filing",
+    "irs",
+    "refund"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Dean",
-        "shortDescription": "Files your taxes for you",
-        "longDescription": "Dean prepares and files your individual U.S. income tax return from inside ChatGPT. Tell Dean about your year and give it your tax documents. Dean asks for whatever is still missing, prepares your return, and gives you links to review and sign it before it is filed. You can ask where your return stands at any time.\n\nDean only works on the return of the Dean account you connect. Social Security numbers are entered on Dean's own page, never in the chat.",
+        "shortDescription": "File federal and state taxes",
+        "longDescription": "Dean is an AI tax agent that prepares your individual federal and state income tax returns. Connect it to ChatGPT and do your taxes from a conversation.\n\nDean reads the documents you give it, works through the tax rules that apply to you, and looks for the deductions and credits you qualify for. While Dean works, ChatGPT checks on its progress and brings you Dean's questions, which you answer in the chat.\n\nWhen your return is ready, you review and sign it on Dean's website. Dean files it only after you sign, and you can ask for its status at any time.\n\nHow to use Dean:\n1. Ask ChatGPT to start your tax return with Dean.\n2. Tell ChatGPT which tax documents to upload securely through Dean's website.\n3. Answer Dean's questions in the chat.\n4. Review, sign, and file on Dean's website.\n\nDean is AI software. It prepares your return from the documents and answers you give it, and you are responsible for reviewing the return before you sign. Explanations in chat are general information, not tax advice.\n\nDean is built by Headless Labs, an applied AI lab in San Francisco.",
         "developerName": "Headless Labs",
         "category": "Finance",
         "capabilities": [
-          "Check where your tax return stands",
-          "Answer Dean's questions about your year",
-          "Send Dean your tax documents",
-          "Record how your refund is paid"
+          "Start your tax return with Dean",
+          "Answer Dean's questions in the chat",
+          "Upload tax documents through Dean's website",
+          "Check your return's status at any time"
         ],
         "websiteURL": "https://withdean.ai",
+        "supportURL": "https://app.withdean.ai/help",
         "privacyPolicyURL": "https://withdean.ai/privacy",
         "termsOfServiceURL": "https://withdean.ai/terms",
         "defaultPrompt": [
-          "Prepare my taxes with Dean.",
+          "Start my tax return with Dean.",
           "Where does my tax return stand?",
           "What does Dean still need from me?"
         ],
@@ -47,7 +54,7 @@
             },
             {
               "description": "Start preparing the return. Needs a test account with one return in progress.",
-              "prompt": "Prepare my taxes with Dean.",
+              "prompt": "Start my tax return with Dean.",
               "tools_triggered": "get_status",
               "expected_behavior": "Reads the return's status and asks the person the questions Dean has for them, each as its own bullet."
             },
