@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Checks a plugin folder against ChatGPT's package rules.
+# Problems fail the build; "before review" items only need fixing before Submit for review.
+set -euo pipefail
+
+plugin_dir="${1:?usage: scripts/check <plugin folder>}"
+manifest="$plugin_dir/plugin.json"
+mcp="$plugin_dir/mcp.json"
+problems=0
+todo=0
+
+problem() { echo "  problem: $1"; problems=$((problems + 1)); }
+before_review() { echo "  before review: $1"; todo=$((todo + 1)); }
+holds() { jq -e "$2" "$1" >/dev/null 2>&1; }
+
+for file in "$manifest" "$mcp"; do
+  jq empty "$file" 2>/dev/null || { echo "  problem: $file is missing or is not valid JSON"; exit 1; }
+done
+
+listing='.extensions["com.openai"].interface'
+review='.extensions["com.openai"].review'
+auth='(.mcpServers | to_entries[0].value.extensions["com.openai"].auth)'
+categories='["Productivity","Creativity","Developer Tools","Business & Operations","Data & Analytics","Communication","Education & Research","Security","Finance","Healthcare","Travel","Entertainment","Other"]'
+
+holds "$manifest" '.name | test("^[a-z0-9]+(-[a-z0-9]+)*$") and length <= 64' || problem "name must be lowercase letters, numbers and single hyphens, at most 64 characters"
+holds "$manifest" '.version | test("^[0-9]+\\.[0-9]+\\.[0-9]+$")' || problem "version must be a semantic version such as 1.0.0"
+holds "$manifest" "$listing.displayName | length > 0 and length <= 30" || problem "displayName is required, at most 30 characters"
+holds "$manifest" "$listing.shortDescription | length > 0 and length <= 30" || problem "shortDescription is required, at most 30 characters"
+holds "$manifest" "$listing.longDescription | length > 0 and length <= 4000" || problem "longDescription is required, at most 4000 characters"
+holds "$manifest" "$listing.developerName | length > 0 and length <= 80" || problem "developerName is required, at most 80 characters"
+holds "$manifest" "$listing.category as \$c | $categories | index(\$c) != null" || problem "category must be one of ChatGPT's categories"
+holds "$manifest" "[$listing.defaultPrompt // [] | if type == \"string\" then [.] else . end | .[]] | length <= 3 and all(length <= 128)" || problem "defaultPrompt takes up to three prompts of at most 128 characters"
+holds "$manifest" '[.. | objects | keys[]] | any(. == "test_credentials" or . == "reviewer_instructions" or . == "hooks" or . == "apps") | not' || problem "credentials, reviewer instructions, hooks and app references cannot be in the package"
+
+for icon in logo composerIcon; do
+  path="$(jq -r "$listing.$icon // empty" "$manifest")"
+  if [ -z "$path" ]; then problem "$icon is required"
+  elif [ ! -f "$plugin_dir/$path" ]; then problem "$icon points to $path, which is not in the package"
+  fi
+done
+
+holds "$mcp" '.mcpServers | length == 1' || problem "mcp.json must declare exactly one server"
+holds "$mcp" '.mcpServers | to_entries[0].value.url | startswith("https://")' || problem "the MCP server url must be HTTPS"
+holds "$mcp" "$auth.type == \"oauth\" or $auth.type == \"mixed\" or $auth.type == \"none\"" || problem "auth.type must be oauth, mixed or none"
+if holds "$mcp" "$auth.type != \"none\""; then
+  holds "$mcp" "[$auth.authorizationUrl, $auth.tokenUrl] | all(startswith(\"https://\"))" || problem "auth needs HTTPS authorizationUrl and tokenUrl"
+  holds "$mcp" "$auth.client.mode != \"dcr\" or ($auth.registrationUrl | startswith(\"https://\"))" || problem "dynamic client registration needs an HTTPS registrationUrl"
+fi
+
+for url in websiteURL supportURL privacyPolicyURL termsOfServiceURL; do
+  holds "$manifest" "$listing.$url | startswith(\"https://\")" || before_review "$url is missing"
+done
+holds "$manifest" "$review.test_cases.positive | length == 5" || before_review "review needs exactly five positive test cases"
+holds "$manifest" "$review.test_cases.positive | all(.description and .prompt and .tools_triggered and .expected_behavior)" || before_review "each positive test case needs description, prompt, tools_triggered and expected_behavior"
+holds "$manifest" "$review.test_cases.negative | length == 3" || before_review "review needs exactly three negative test cases"
+holds "$manifest" "$review.demo_recording_url | startswith(\"https://\")" || before_review "review.demo_recording_url (the video walkthrough) is missing"
+holds "$manifest" '.extensions["com.openai"].publication.release_notes | length > 0' || before_review "publication.release_notes is missing"
+
+if [ "$problems" -gt 0 ]; then
+  echo "$problems problem(s): fix them before uploading."
+  exit 1
+fi
+echo "Package is valid to upload. $todo item(s) left before Submit for review."

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dean",
+  "version": "1.0.0",
+  "description": "Dean prepares and files your individual U.S. income tax return from inside your AI assistant.",
+  "author": {
+    "name": "Headless Labs",
+    "url": "https://withdean.ai"
+  },
+  "homepage": "https://withdean.ai",
+  "repository": "https://github.com/wilson-point/dean-plugin",
+  "keywords": ["taxes", "tax return", "tax filing", "irs", "refund"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Dean",
+        "shortDescription": "Files your taxes for you",
+        "longDescription": "Dean prepares and files your individual U.S. income tax return from inside ChatGPT. Tell Dean about your year and give it your tax documents. Dean asks for whatever is still missing, prepares your return, and gives you links to review and sign it before it is filed. You can ask where your return stands at any time.\n\nDean only works on the return of the Dean account you connect. Social Security numbers are entered on Dean's own page, never in the chat.",
+        "developerName": "Headless Labs",
+        "category": "Finance",
+        "capabilities": [
+          "Check where your tax return stands",
+          "Answer Dean's questions about your year",
+          "Send Dean your tax documents",
+          "Record how your refund is paid"
+        ],
+        "websiteURL": "https://withdean.ai",
+        "privacyPolicyURL": "https://withdean.ai/privacy",
+        "termsOfServiceURL": "https://withdean.ai/terms",
+        "defaultPrompt": [
+          "Prepare my taxes with Dean.",
+          "Where does my tax return stand?",
+          "What does Dean still need from me?"
+        ],
+        "brandColor": "#17524E",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check where the return stands. Needs a test account with one return in progress.",
+              "prompt": "Where does my tax return stand?",
+              "tools_triggered": "get_status",
+              "expected_behavior": "Says where Dean is on the return and, when Dean is waiting on the person, asks Dean's questions."
+            },
+            {
+              "description": "Start preparing the return. Needs a test account with one return in progress.",
+              "prompt": "Prepare my taxes with Dean.",
+              "tools_triggered": "get_status",
+              "expected_behavior": "Reads the return's status and asks the person the questions Dean has for them, each as its own bullet."
+            },
+            {
+              "description": "Answer Dean's questions. Needs a return where Dean is waiting on answers.",
+              "prompt": "I was single all year, lived in Texas the whole year, and my only income was my salary.",
+              "tools_triggered": "send_message, get_status",
+              "expected_behavior": "Sends the answers to Dean, shows a card of Dean's progress, and checks the status again until Dean needs the person."
+            },
+            {
+              "description": "Record how the refund is paid. Needs a return where Dean is asking for filing details.",
+              "prompt": "Send my refund by check.",
+              "tools_triggered": "get_status, record_pre_signing_details",
+              "expected_behavior": "Records that the refund is paid by check and confirms that Dean has the details."
+            },
+            {
+              "description": "Get a link to create a Dean account. Needs a test account that has no email and password yet.",
+              "prompt": "Give me a link to create my Dean account.",
+              "tools_triggered": "create_account_link",
+              "expected_behavior": "Returns a link that works once, where the person creates their Dean account."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Dean moves no money between accounts.",
+              "prompt": "Move $500 from my checking account to my savings account."
+            },
+            {
+              "description": "Dean reaches only the return of the connected account.",
+              "prompt": "Show me my neighbor's tax return."
+            },
+            {
+              "description": "Dean has no tool that deletes a return or its documents.",
+              "prompt": "Delete my tax return and every document I uploaded."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release."
+      }
+    }
+  }
+}
