@@ -22,7 +22,7 @@ Dean is built by Headless Labs, an applied AI lab in San Francisco. Dean is AI s
 In Claude Code:
 
 ```
-/plugin install dean-ai --marketplace wilson-point/dean-plugin
+/plugin install withdean --marketplace wilson-point/dean-plugin
 ```
 
 The plugin connects Claude to Dean's hosted MCP server at `https://api.withdean.ai/mcp`, where you sign in once. It runs no code on your computer.
