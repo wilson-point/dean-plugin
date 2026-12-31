@@ -1,0 +1,19 @@
+{
+  "name": "headless-labs",
+  "owner": {
+    "name": "Headless Labs",
+    "url": "https://withdean.ai"
+  },
+  "metadata": {
+    "description": "Plugins from Headless Labs, the maker of Dean."
+  },
+  "plugins": [
+    {
+      "name": "dean-ai",
+      "source": "./claude",
+      "description": "File your federal and state taxes",
+      "category": "Financial Services",
+      "homepage": "https://withdean.ai"
+    }
+  ]
+}
