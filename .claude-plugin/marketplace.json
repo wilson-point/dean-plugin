@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "dean-ai",
+      "name": "withdean",
       "source": "./claude",
       "description": "File your federal and state taxes",
       "category": "Financial Services",
