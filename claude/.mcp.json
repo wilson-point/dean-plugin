@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dean": {
+      "type": "http",
+      "url": "https://api.withdean.ai/mcp"
+    }
+  }
+}

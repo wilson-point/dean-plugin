@@ -1,0 +1,19 @@
+{
+  "name": "headless-labs",
+  "owner": {
+    "name": "Headless Labs",
+    "url": "https://withdean.ai"
+  },
+  "metadata": {
+    "description": "Plugins from Headless Labs, the maker of Dean."
+  },
+  "plugins": [
+    {
+      "name": "dean",
+      "source": "./claude",
+      "description": "Dean is an AI tax agent that prepares your individual federal and state income tax returns.",
+      "category": "finance",
+      "homepage": "https://withdean.ai"
+    }
+  ]
+}

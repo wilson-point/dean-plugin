@@ -1,0 +1,24 @@
+{
+  "name": "dean",
+  "displayName": "Dean",
+  "version": "1.0.0",
+  "description": "Dean is an AI tax agent that prepares your individual federal and state income tax returns.",
+  "author": {
+    "name": "Headless Labs",
+    "url": "https://withdean.ai"
+  },
+  "homepage": "https://withdean.ai",
+  "repository": "https://github.com/wilson-point/dean-plugin",
+  "license": "MIT",
+  "keywords": [
+    "taxes",
+    "tax return",
+    "tax filing",
+    "irs",
+    "refund"
+  ],
+  "icon": "./assets/logo.png",
+  "supportUrl": "https://app.withdean.ai/help",
+  "privacyPolicyUrl": "https://withdean.ai/privacy",
+  "termsOfServiceUrl": "https://withdean.ai/terms"
+}
