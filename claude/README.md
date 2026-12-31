@@ -18,7 +18,7 @@ The plugin runs no code on your computer.
 In Claude Code:
 
 ```
-/plugin install dean --marketplace wilson-point/dean-plugin
+/plugin install dean-ai --marketplace wilson-point/dean-plugin
 ```
 
 ## How to use Dean
