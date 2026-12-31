@@ -11,8 +11,8 @@
     {
       "name": "dean-ai",
       "source": "./claude",
-      "description": "Dean is an AI tax agent that prepares your individual federal and state income tax returns.",
-      "category": "finance",
+      "description": "File your federal and state taxes",
+      "category": "Financial Services",
       "homepage": "https://withdean.ai"
     }
   ]

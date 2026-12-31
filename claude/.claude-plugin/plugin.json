@@ -2,7 +2,7 @@
   "name": "dean-ai",
   "displayName": "Dean",
   "version": "1.0.0",
-  "description": "Dean is an AI tax agent that prepares your individual federal and state income tax returns.",
+  "description": "File your federal and state taxes",
   "author": {
     "name": "Headless Labs",
     "url": "https://withdean.ai"
