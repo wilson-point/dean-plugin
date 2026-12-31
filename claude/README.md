@@ -8,8 +8,7 @@ When your return is ready, you review and sign it on Dean's website. Dean files 
 
 ## What is in the plugin
 
-- **The Dean connector**: Dean's hosted MCP server at `https://api.withdean.ai/mcp`. You sign in to it once with OAuth.
-- **The `prepare-taxes` skill**: tells Claude when to turn to Dean and how to work with it.
+The plugin holds one thing, the Dean connector: Dean's hosted MCP server at `https://api.withdean.ai/mcp`. You sign in to it once with OAuth.
 
 The plugin runs no code on your computer.
 

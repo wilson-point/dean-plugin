@@ -35,7 +35,6 @@ Reviewer sign-in details are entered in the dashboard and never belong in this r
 
 - `claude/.claude-plugin/plugin.json`: the plugin's identity and its listing links.
 - `claude/.mcp.json`: the MCP server's address. Claude discovers the OAuth endpoints from the server.
-- `claude/skills/prepare-taxes/SKILL.md`: tells Claude when to turn to Dean and how to work with it.
 - `claude/README.md`: the page the directory shows for the plugin.
 - `claude/assets/logo.png`: a copy of `dean/assets/logo.png`. Keep the two the same.
 - `.claude-plugin/marketplace.json`: lists the Claude plugin so Claude Code can install it straight from this repository. The directory submission does not use it.
